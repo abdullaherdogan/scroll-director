@@ -2,9 +2,13 @@
 
 Scroll hareketini sahne, kamera ve katmanlardan oluşan sinematik bir zaman çizelgesine dönüştürür. Bağımlılıksız TypeScript çekirdeği; npm/ESM, doğrudan `<script>` ve React/Next.js kullanımında aynı motoru paylaşır.
 
-**0.1.0 yerel geliştirme sürümüdür. npm'e henüz yayımlanmadı.** Paket adı `scroll-director` olarak hazırlandı; adın registry'de bulunmaması rezervasyon anlamına gelmez.
+[Canlı demo ve dokümantasyon](https://abdullaherdogan.github.io/scroll-director/) · [npm](https://www.npmjs.com/package/scroll-director) · [English](README.md)
 
-[Ayrıntılı API ve İngilizce dokümantasyon](README.md) · [Mimari](docs/architecture.md)
+```sh
+npm install scroll-director
+```
+
+[Mimari](docs/architecture.md)
 
 Kod asistanına [ScrollDirector kullanım becerisini](skills/scroll-director/SKILL.md) okutabilirsin. Paket kurulduğunda dosya `node_modules/scroll-director/skills/scroll-director/SKILL.md` altında bulunur.
 
@@ -17,7 +21,7 @@ npm run check
 
 Build ve test komutları uygulama/HTTP sunucusu başlatmaz. Build sonrasında `demo/showcase.html` dosyasını kendi mevcut statik sunucundan açabilirsin. Demo üç sahne, bağımsız dağ katmanları, nesne birleşmesi, timeline slider'ı, sıfırlama ve altı geçiş seçimi içerir. Video oynatılmaz; örnek doğrudan kütüphaneyi kullanır.
 
-Tanıtım ve dokümantasyon sitesi için kütüphane build'inden sonra `npm run website:build` çalıştır. Kökteki `index.html`, üretilen `website/dist/` sitesine yönlendirir. `npm run website:check` siteyi sunucu başlatmadan test eder. GitHub Pages akışı hazırdır; depo adını sonradan ayarlamak için [website/README.md](website/README.md) dosyasını kullan.
+Tanıtım ve dokümantasyon sitesi için kütüphane build'inden sonra `npm run website:build` çalıştır. Kökteki `index.html`, üretilen `website/dist/` sitesine yönlendirir. `npm run website:check` siteyi sunucu başlatmadan test eder. [GitHub Pages yapılandırması](https://github.com/abdullaherdogan/scroll-director/tree/main/website#readme) depoda yer alıyor.
 
 Başka projeye yerel kurulum:
 

@@ -2,9 +2,13 @@
 
 Direct cinematic scroll stories with **scenes, cameras and layers**. A dependency-free TypeScript engine, an optional React/Next.js adapter, and a standalone browser script share one deterministic timeline.
 
-**Local development preview, version 0.1.0. This project has not been published to npm.** `scroll-director` is the intended package name; a registry lookup is not a name reservation.
+[Live demo and documentation](https://abdullaherdogan.github.io/scroll-director/) · [npm](https://www.npmjs.com/package/scroll-director) · [Türkçe](README.tr.md)
 
-[Türkçe](README.tr.md) · [Architecture](docs/architecture.md) · [React example](examples/react/Story.tsx) · [Website](website/README.md) · [Browser demo](demo/showcase.html)
+```sh
+npm install scroll-director
+```
+
+[Architecture](docs/architecture.md) · [React example](examples/react/Story.tsx)
 
 For coding assistants, point them to the [ScrollDirector skill](skills/scroll-director/SKILL.md). It ships in the npm archive at `node_modules/scroll-director/skills/scroll-director/SKILL.md`.
 
@@ -17,7 +21,7 @@ npm run check
 
 These commands do not start an application or HTTP server. Open `demo/showcase.html` through your existing static server **after building** for the full-scroll demo. It uses the real browser bundle, native scrolling, a timeline scrubber and six selectable transitions. Its original SVG landscape has separate parallax layers; no video is played.
 
-For the introduction/documentation website, run `npm run website:build` after the library build. Open the root `index.html` or `website/dist/index.html` through your existing server. The GitHub Pages workflow and configuration are documented in [website/README.md](website/README.md).
+For the introduction and documentation website, run `npm run website:build` after the library build. Open the root `index.html` or `website/dist/index.html` through your existing server. The [website source and Pages setup](https://github.com/abdullaherdogan/scroll-director/tree/main/website#readme) are in the GitHub repository.
 
 For a local consumer:
 
@@ -26,8 +30,6 @@ npm pack
 # In your application, use the actual path to this generated archive:
 npm install /path/to/scroll-director-0.1.0.tgz
 ```
-
-The following imports work from that locally installed package. No public release is required for development.
 
 ## React / Next.js
 

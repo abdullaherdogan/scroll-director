@@ -21,7 +21,7 @@ The generated site includes:
 - `demo/index.html`: the separate original full-scroll story.
 - `downloads/`: a freshly generated npm-compatible package tarball, standalone browser example ZIP and complete source ZIP.
 
-Downloads are real generated files. The npm package is labeled as an unpublished development preview. Source links point to the downloadable source archive until a GitHub repository is configured. Browser ZIPs contain their own library/styles/assets and a working HTML example.
+The website offers an npm package archive alongside the registry install command. Source links point to the GitHub repository when it is configured. Browser ZIPs contain a working HTML example, the library, styles and local assets.
 
 ## Set the GitHub repository later
 
@@ -39,7 +39,7 @@ Alternatively, add a real GitHub `repository` field to `package.json`. On GitHub
 2. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
 3. Run the **Documentation website** workflow, or push to `main` / `master`.
 
-The workflow builds and checks the static site, uploads only `website/dist/` and deploys it to Pages. It uses the built-in GitHub token; no personal token is stored. The repository has not been created or pushed, and the workflow has not been run on GitHub during local preparation.
+The workflow builds and checks the static site, uploads only `website/dist/` and deploys it to Pages with GitHub's built-in workflow token. The [published ScrollDirector site](https://abdullaherdogan.github.io/scroll-director/) is hosted on GitHub Pages.
 
 See GitHub's [custom workflows for Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for deployment requirements.
 
