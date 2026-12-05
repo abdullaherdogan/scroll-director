@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta name="theme-color" content="{{THEME_COLOR}}" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/social.svg" />
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  {{ENGINE_STYLE}}
+  <link rel="stylesheet" href="./styles.css" />
+  {{PAGE_STYLE}}
+</head>
+<body data-page="{{PAGE}}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="ScrollDirector home"><svg viewBox="0 0 28 28" width="27" height="27" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="#27321b"/><path d="M8 8h12v3h-9v3h9v6H8v-3h9v-1H8Z" fill="#d9f36c"/></svg>ScrollDirector</a>
+      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Main navigation">{{NAV}}<a class="source-link" href="{{SOURCE_URL}}">{{SOURCE_LABEL}}</a></nav>
+    </div>
+  </header>
+  <main id="main">{{CONTENT}}</main>
+  <footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="./index.html">ScrollDirector</a><p>A small library for scroll-driven stories.</p></div><nav aria-label="Footer navigation"><a href="./guide.html">Documentation</a><a href="./examples.html">Examples</a><a href="{{SOURCE_URL}}">{{SOURCE_LABEL}}</a><a href="./LICENSE.txt">MIT license</a></nav><p class="footer-note">v{{VERSION}} · Development preview</p></div></footer>
+  <script src="./lib/scroll-director.browser.js"></script>
+  <script src="./app.js" defer></script>
+  {{PAGE_SCRIPT}}
+</body>
+</html>

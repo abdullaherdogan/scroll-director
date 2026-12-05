@@ -1,0 +1,112 @@
+<div id="scroll-story" class="scroll-story" aria-label="A scroll-driven introduction">
+  <div class="story-stage" data-sd-stage>
+    <section id="opening" class="story-scene story-opening" aria-labelledby="hero-title">
+      <div data-sd-world>
+        <div class="story-photo" data-sd-layer>
+          <img src="./assets/fjord.jpg" alt="" fetchpriority="high" width="1672" height="941" />
+        </div>
+        <div class="story-shade" aria-hidden="true"></div>
+        <div class="story-opening-title" data-sd-layer>
+          <h1 id="hero-title">Scroll is the<br>timeline<span>.</span></h1>
+        </div>
+        <div class="story-opening-copy" data-sd-layer>
+          <p>ScrollDirector is a JavaScript library for building scroll-driven stories with scenes, cameras and layers.</p>
+          <a href="./guide.html">Get started</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers" class="story-scene story-layers" aria-labelledby="layers-title">
+      <div data-sd-world>
+        <div class="story-plates" aria-hidden="true">
+          <div class="story-plate-layer plate-layer-far" data-sd-layer>
+            <figure class="story-plate plate-far">
+              <img src="./assets/fjord.jpg" alt="" />
+              <figcaption>Sky</figcaption>
+            </figure>
+          </div>
+          <div class="story-plate-layer plate-layer-mid" data-sd-layer>
+            <figure class="story-plate plate-mid">
+              <img src="./assets/fjord.jpg" alt="" />
+              <figcaption>Mountain</figcaption>
+            </figure>
+          </div>
+          <div class="story-plate-layer plate-layer-near" data-sd-layer>
+            <figure class="story-plate plate-near">
+              <img src="./assets/fjord.jpg" alt="" />
+              <figcaption>Shore</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="story-layers-copy" data-sd-layer>
+          <h2 id="layers-title">Same scroll.<br>Different paths.</h2>
+          <p>As you scroll, the sky drifts up and left, the mountain slides right, and the shore drops. Each layer follows its own keyframes.</p>
+          <a href="./examples.html?example=parallax">Try the parallax example</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-code" class="story-scene story-code" aria-labelledby="scene-code-title">
+      <div data-sd-world>
+        <div class="story-code-copy" data-sd-layer>
+          <h2 id="scene-code-title">Give each scene<br>its own distance.</h2>
+          <p>This scene plays over 380 pixels of scroll. The mask that brings it on screen has its own 300 pixels.</p>
+          <a href="#quick-start">See the starter code <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="story-typed-layer" data-sd-layer>
+          <div class="story-typed">
+            <p>Incoming scene</p>
+            <pre><code>&lt;Scene
+  id="scene-code"
+  duration={<span>380</span>}
+  transition=<span>"mask"</span>
+&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="story-transport">
+      <progress class="story-progress" max="1" value="0" aria-label="Story progress"></progress>
+      <div class="story-transport-inner">
+        <nav aria-label="Story chapters">
+          <a href="#opening" data-story-jump="opening" aria-current="step">Opening</a>
+          <a href="#layers" data-story-jump="layers">Layers</a>
+          <a href="#scene-code" data-story-jump="scene-code">Scene code</a>
+        </nav>
+        <span class="story-scroll-hint"><span data-story-hint>Scroll to play</span> <span aria-hidden="true">↓</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="quick-start" class="home-setup" aria-labelledby="quick-start-title">
+  <div class="container home-setup-inner">
+    <div class="home-setup-copy">
+      <h2 id="quick-start-title">Build your first story.</h2>
+      <p>Use ScrollDirector with React, Next.js, JavaScript or a script tag.</p>
+      <p>Version {{VERSION}} is available as a downloadable package.</p>
+      <div class="home-install">
+        <code>npm install ./scroll-director-{{VERSION}}.tgz</code>
+        <button class="copy-button" data-copy-text="npm install ./scroll-director-{{VERSION}}.tgz" aria-label="Copy installation command" type="button">Copy</button>
+      </div>
+      <div class="home-setup-links">
+        <a href="./downloads/scroll-director-{{VERSION}}.tgz" download>Download package</a>
+        <a href="./guide.html">Installation guide</a>
+      </div>
+    </div>
+    <div class="code-panel">
+      <div class="code-toolbar">
+        <div class="tabs" role="tablist" aria-label="Framework">
+          <button role="tab" id="tab-react" data-snippet="react" aria-controls="quick-code-panel" aria-selected="true" type="button">React</button>
+          <button role="tab" id="tab-javascript" data-snippet="javascript" aria-controls="quick-code-panel" aria-selected="false" tabindex="-1" type="button">JavaScript</button>
+          <button role="tab" id="tab-nextjs" data-snippet="nextjs" aria-controls="quick-code-panel" aria-selected="false" tabindex="-1" type="button">Next.js</button>
+          <button role="tab" id="tab-html" data-snippet="html" aria-controls="quick-code-panel" aria-selected="false" tabindex="-1" type="button">HTML</button>
+        </div>
+        <button class="copy-button" data-copy-code="quick-code" type="button">Copy code</button>
+      </div>
+      <div id="quick-code-panel" role="tabpanel" aria-labelledby="tab-react" tabindex="0"><pre><code id="quick-code">{{QUICKSTART}}</code></pre></div>
+      <p class="code-note" id="snippet-note">{{SNIPPET_NOTE}}</p>
+    </div>
+  </div>
+</section>

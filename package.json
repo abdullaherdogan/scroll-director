@@ -1,0 +1,55 @@
+{
+  "name": "scroll-director",
+  "version": "0.1.0",
+  "description": "Direct cinematic scroll stories with scenes, cameras and layers. Zero-dependency TypeScript core with a React adapter.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Abdullah Erdoğan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullaherdogan/scroll-director.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abdullaherdogan/scroll-director/issues"
+  },
+  "keywords": ["scroll", "scrollytelling", "parallax", "timeline", "animation", "react", "typescript"],
+  "files": ["dist", "docs", "examples", "skills", "README.md", "README.tr.md", "LICENSE"],
+  "sideEffects": ["**/*.css"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/scroll-director.browser.js",
+  "jsdelivr": "./dist/scroll-director.browser.js",
+  "exports": {
+    ".": {"types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js"},
+    "./react": {"types": "./dist/react/index.d.ts", "import": "./dist/react/index.js", "default": "./dist/react/index.js"},
+    "./timeline": {"types": "./dist/core/timeline.d.ts", "import": "./dist/timeline.js", "default": "./dist/timeline.js"},
+    "./style.css": "./dist/scroll-director.css",
+    "./browser": "./dist/scroll-director.browser.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "website:build": "node scripts/build-website.mjs",
+    "website:check": "node tests/website.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:browser",
+    "prepack": "npm run build"
+  },
+  "engines": {"node": ">=22"},
+  "peerDependencies": {"react": ">=18 <20"},
+  "peerDependenciesMeta": {"react": {"optional": true}},
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.56.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

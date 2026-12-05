@@ -1,0 +1,20 @@
+.sd-director { position: relative; overflow-anchor: none; }
+.sd-stage { position: sticky; top: 0; height: var(--sd-height, 100svh); overflow: clip; isolation: isolate; background: var(--sd-background, #101410); }
+.sd-scene { position: absolute; inset: 0; overflow: clip; transform-origin: center; perspective: 1200px; }
+.sd-world { position: absolute; inset: 0; transform-origin: center; transform-style: preserve-3d; }
+.sd-layer { position: absolute; inset: 0; transform-origin: center; pointer-events: none; }
+.sd-layer > * { pointer-events: auto; }
+.sd-director[data-sd-reduced="true"] .sd-stage { position: relative; height: auto; }
+.sd-director[data-sd-reduced="true"] .sd-scene { position: relative; min-height: var(--sd-height, 100svh); }
+.sd-director[data-sd-reduced="true"] .sd-world { position: relative; }
+.sd-director[data-sd-reduced="true"] .sd-layer { position: relative; inset: auto; }
+.sd-director:not([data-sd-reduced]) .sd-stage { position: relative; height: auto; }
+.sd-director:not([data-sd-reduced]) .sd-scene,
+.sd-director:not([data-sd-reduced]) .sd-world,
+.sd-director:not([data-sd-reduced]) .sd-layer { position: relative; inset: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .sd-director:not([data-sd-reduced="false"]) .sd-stage { position: relative; height: auto; }
+  .sd-director:not([data-sd-reduced="false"]) .sd-scene,
+  .sd-director:not([data-sd-reduced="false"]) .sd-world,
+  .sd-director:not([data-sd-reduced="false"]) .sd-layer { position: relative; inset: auto; transform: none; opacity: 1; visibility: visible; }
+}

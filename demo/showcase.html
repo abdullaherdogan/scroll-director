@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e9e9df" />
+  <title>ScrollDirector — Give the scroll a point of view.</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../dist/scroll-director.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="nav"><a class="wordmark" href="#">ScrollDirector<span class="wordmark-dot">.</span></a><span class="nav-note">A scene-first scroll engine</span><a class="nav-link" href="#usage">Explore the API <span aria-hidden="true">↗</span></a></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">OPEN SOURCE · TYPESCRIPT · V0.1.0 LOCAL PREVIEW</p><h1 id="page-title">Give the scroll<br>a point of view.</h1></div>
+      <div class="intro-aside"><p>Compose scenes. Move the camera.<br>Let the scroll tell your story.</p><a href="#film">Enter the short film <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <div class="film-caption"><span>01—03 / A study in perspective</span><span>Scroll to direct. Scroll back to rewind.</span></div>
+    <div id="film" aria-label="An interactive three-scene scroll film">
+      <div data-sd-stage>
+        <section id="arrival" class="landscape" aria-label="Scene 1: A different perspective">
+          <div class="sky" data-art="sky"></div>
+          <div class="sun" data-art="sun"></div>
+          <div class="ridge back" data-art="far"><img src="./ridge-back.svg" alt="" /></div>
+          <div class="ridge middle" data-art="mid"><img src="./ridge-mid.svg" alt="" /></div>
+          <div class="ridge front" data-art="near"><img src="./ridge-front.svg" alt="" /></div>
+          <div class="scene-copy" data-art="copy"><p class="eyebrow">SCENE 01 / ARRIVAL</p><h2>A different<br>perspective.</h2><p>One landscape. Four layers.<br>A camera that follows your curiosity.</p></div>
+          <div class="altitude" data-art="altitude"><span>46°35′ N &nbsp; 10°49′ E</span><span>Elevation / 2,840 m</span></div>
+        </section>
+        <section id="assembly" class="assembly" aria-label="Scene 2: Everything in its place">
+          <div class="assembly-grid" aria-hidden="true"></div>
+          <div class="orbital" data-part="a"><div class="disc disc-a"></div></div>
+          <div class="orbital" data-part="b"><div class="disc disc-b"></div></div>
+          <div class="orbital" data-part="c"><div class="disc disc-c"></div></div>
+          <div class="orbital" data-part="d"><div class="disc disc-d"></div></div>
+          <div class="scene-copy" data-art="copy"><p class="eyebrow">SCENE 02 / ASSEMBLY</p><h2>Everything<br>in its place.</h2><p>Independent pieces. One shared clock.<br>Bring an idea together, one scroll at a time.</p></div>
+          <div class="object-note">FOUR ELEMENTS<br>TRANSFORM / ROTATION / DEPTH</div>
+        </section>
+        <section id="departure" class="departure" aria-label="Scene 3: Make your next scene">
+          <div class="end-mark" data-art="mark" aria-hidden="true">SD.</div>
+          <div class="scene-copy" data-art="copy"><p class="eyebrow">SCENE 03 / YOUR TURN</p><h2>Make your<br>next scene.</h2><p>The browser is your stage.<br>You’re the director.</p><a href="#usage">Start with a scene <span aria-hidden="true">↗</span></a></div>
+        </section>
+        <div class="film-hud"><span class="film-brand">SD / FIELD NOTES</span><span id="scene-label">01 — ARRIVAL</span><span class="native-label">NATIVE SCROLL / NO VIDEO</span></div>
+        <div class="transport" aria-label="Film controls">
+          <div class="transport-top"><label for="scrubber">TIMELINE <span id="progress">0%</span></label><div class="transport-actions"><label class="transition-label" for="transition">Transition</label><select id="transition"><option value="dissolve">Dissolve</option><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="mask">Mask</option><option value="blur">Blur</option><option value="cut">Cut</option></select><button id="reset" type="button">↺ <span>Reset</span></button></div></div>
+          <input id="scrubber" type="range" min="0" max="100" step="0.1" value="0" aria-label="Film timeline" />
+          <div class="transport-bottom"><span id="motion-note">Scroll down to explore</span><span>ARRIVAL <span class="tick">/</span> ASSEMBLY <span class="tick">/</span> DEPARTURE</span></div>
+        </div>
+      </div>
+    </div>
+    <section id="usage" class="usage" aria-labelledby="usage-title">
+      <div class="usage-copy"><p class="eyebrow">THE DIRECTOR’S NOTES</p><h2 id="usage-title">Scenes, not<br>scroll handlers.</h2><p>A small, dependency-free engine maps native scrolling to a deterministic timeline. Use it with React, an npm import, or a plain script tag.</p><div class="facts"><span>Camera & parallax layers</span><span>Six scene transitions</span><span>Reversible keyframes</span><span>Reduced motion by default</span></div><a href="../README.md">Read the documentation <span aria-hidden="true">↗</span></a><label class="motion-option"><input type="checkbox" id="reduce-motion" /> Preview reduced motion</label></div>
+      <div class="code-sample"><div class="code-heading"><span>story.tsx</span><span>React / Next.js</span></div><pre><code><span class="code-muted">import</span> { Director, Scene, Layer, Camera }
+  <span class="code-muted">from</span> <span class="code-string">"scroll-director/react"</span>;
+<span class="code-muted">import</span> <span class="code-string">"scroll-director/style.css"</span>;
+
+&lt;<span class="code-tag">Director</span>&gt;
+  &lt;<span class="code-tag">Scene</span> id=<span class="code-string">"arrival"</span> duration={2000}&gt;
+    &lt;<span class="code-tag">Camera</span> zoom={[1, 1.25]} /&gt;
+    &lt;<span class="code-tag">Layer</span> depth={0.5}&gt;
+      &lt;img src=<span class="code-string">"/mountains.svg"</span> alt=<span class="code-string">""</span> /&gt;
+    &lt;/<span class="code-tag">Layer</span>&gt;
+    &lt;<span class="code-tag">Layer</span> animate={{ y: [40, -40] }}&gt;
+      &lt;h1&gt;A different perspective.&lt;/h1&gt;
+    &lt;/<span class="code-tag">Layer</span>&gt;
+  &lt;/<span class="code-tag">Scene</span>&gt;
+&lt;/<span class="code-tag">Director</span>&gt;</code></pre><div class="code-footnote">duration = scroll pixels, not milliseconds.</div></div>
+    </section>
+  </main>
+  <footer class="footer"><span>ScrollDirector.</span><span>Made for the stories between the folds.</span><span>MIT licensed / Local development preview</span></footer>
+  <noscript><p class="noscript">This interactive example needs JavaScript. The scene content remains available above.</p></noscript>
+  <script src="../dist/scroll-director.browser.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
